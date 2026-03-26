@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+:root {
+  --bg-base: #080c14;
+  --bg-surface: rgba(255, 255, 255, 0.03);
+  --bg-elevated: rgba(255, 255, 255, 0.055);
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.11);
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent: #6366f1;
+}
+
+@theme inline {
+  --color-background: var(--bg-base);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/*
+  Ambient background lighting system.
+  Two diffused radial lights create depth and atmosphere — the page never
+  feels like a flat black surface. This is the foundational visual layer.
+*/
+body {
+  background-color: #080c14;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 85% 0%, rgba(99, 102, 241, 0.09) 0%, transparent 100%),
+    radial-gradient(ellipse 60% 45% at 15% 90%, rgba(139, 92, 246, 0.07) 0%, transparent 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+/* Reusable surface layers — each level has slightly more opacity */
+.surface {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.elevated {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+}
+
+/* The "eyebrow" section label — a small vertical accent bar + uppercase text.
+   Used as the consistent section header treatment across the entire product. */
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.eyebrow::before {
+  content: '';
+  display: block;
+  height: 14px;
+  width: 2px;
+  border-radius: 9999px;
+  background: rgba(99, 102, 241, 0.6);
+  flex-shrink: 0;
+}
+
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: #fff;
+}
+
+/* Clean scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
