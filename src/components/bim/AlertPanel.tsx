@@ -1,8 +1,17 @@
 "use client";
 
 import { BlueprintPreview } from "@/components/bim/BlueprintPreview";
+import { SensorSchematic } from "@/components/bim/SensorSchematic";
 import { BimAlert, Severity } from "@/lib/types";
 import { useMemo, useState } from "react";
+
+const systemColor: Record<string, string> = {
+  electrical: "#f59e0b",
+  fire:       "#f97316",
+  gas:        "#34d399",
+  hvac:       "#a78bfa",
+  water:      "#38bdf8",
+};
 
 interface AlertPanelProps {
   /* All property-filtered alerts; severity filtering is handled internally */
@@ -154,7 +163,7 @@ export function AlertPanel({ alerts }: AlertPanelProps) {
                       {/* Blueprint visual */}
                       <BlueprintPreview alert={alert} />
 
-                      {/* Text details */}
+                      {/* Right column: description + meta + rotating sensor schematic */}
                       <div className="flex flex-col gap-4">
                         <p className="rounded-lg bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-slate-400 ring-1 ring-white/[0.04]">
                           {alert.description}
@@ -182,6 +191,15 @@ export function AlertPanel({ alerts }: AlertPanelProps) {
                               {alert.acknowledged ? "Yes" : "No"}
                             </span>
                           </div>
+                        </div>
+
+                        {/* Rotating sensor schematic — fills the space below meta */}
+                        <div className="mt-1 rounded-xl bg-white/[0.025] p-4 ring-1 ring-white/[0.05]">
+                          <SensorSchematic
+                            system={alert.system}
+                            color={systemColor[alert.system] ?? "#6366f1"}
+                            deviceLabel={alert.deviceLabel}
+                          />
                         </div>
                       </div>
                     </div>

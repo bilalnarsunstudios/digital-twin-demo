@@ -83,3 +83,16 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.15);
 }
+
+/*
+  Sensor schematic slow Y-axis rotation — gives the blueprint diagram a
+  holographic "spinning display" feel without being distracting.
+*/
+@keyframes spin-y {
+  0%   { transform: perspective(600px) rotateY(0deg); }
+  100% { transform: perspective(600px) rotateY(360deg); }
+}
+
+.animate-spin-y {
+  animation: spin-y 12s linear infinite;
+}

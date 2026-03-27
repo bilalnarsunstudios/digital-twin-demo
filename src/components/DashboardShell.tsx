@@ -208,11 +208,11 @@ export function DashboardShell() {
 
           {bimSubTab === "overview" ? (
             <>
-              {/* Zone 1 — Alerts (highest priority, at top with internal filter) */}
-              <AlertPanel alerts={propertyAlerts} />
-
-              {/* Zone 2 — Health score hero */}
+              {/* Zone 1 — Systems health overview (status at a glance first) */}
               <BimHealthCards statuses={filteredStatuses} />
+
+              {/* Zone 2 — Alerts (action items, below the status summary) */}
+              <AlertPanel alerts={propertyAlerts} />
 
               {/* Zone 3 — Telemetry trends with view toggle */}
               <SystemTrends
