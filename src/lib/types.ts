@@ -82,6 +82,13 @@ export interface BimAlert {
   description: string;
   createdAt: string;
   acknowledged: boolean;
+  /* Visual inspection metadata — replace blueprintAsset with a real file path when real plans are available */
+  unitId: string;
+  locationLabel: string;
+  deviceLabel: string;
+  blueprintAsset: string;
+  hotspotX: number;
+  hotspotY: number;
 }
 
 export interface ApartmentUnit {

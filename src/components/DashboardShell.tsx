@@ -1,7 +1,6 @@
 "use client";
 
 import { AlertPanel } from "@/components/bim/AlertPanel";
-import { ApartmentSelector } from "@/components/bim/ApartmentSelector";
 import { BimHealthCards } from "@/components/bim/BimHealthCards";
 import { SystemTrends } from "@/components/bim/SystemTrends";
 import { ZonesView } from "@/components/bim/ZonesView";
@@ -188,7 +187,7 @@ export function DashboardShell() {
       ) : (
         /* ── BIM View ─────────────────────────────────────────────────── */
         <div className="space-y-8">
-          {/* BIM sub-tab navigation + unit selector inline */}
+          {/* BIM sub-tab navigation */}
           <div className="flex flex-wrap items-end justify-between gap-4 border-b border-white/[0.05] pb-6">
             {/* Sub-tabs: Overview / Zones */}
             <div className="inline-flex rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.07]">
@@ -205,11 +204,6 @@ export function DashboardShell() {
                 </button>
               ))}
             </div>
-
-            {/* Unit selector — only relevant in overview */}
-            {bimSubTab === "overview" && (
-              <ApartmentSelector units={availableUnits} selectedUnitId={safeSelectedUnitId} onChange={setSelectedUnitId} />
-            )}
           </div>
 
           {bimSubTab === "overview" ? (
@@ -221,7 +215,12 @@ export function DashboardShell() {
               <BimHealthCards statuses={filteredStatuses} />
 
               {/* Zone 3 — Telemetry trends with view toggle */}
-              <SystemTrends telemetry={selectedUnitTelemetry} />
+              <SystemTrends
+                telemetry={selectedUnitTelemetry}
+                units={availableUnits}
+                selectedUnitId={safeSelectedUnitId}
+                onUnitChange={setSelectedUnitId}
+              />
             </>
           ) : (
             /* Zones sub-tab — visually striking tile grid */

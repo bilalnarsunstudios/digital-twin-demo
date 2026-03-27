@@ -1,10 +1,14 @@
 "use client";
 
-import { UnitTelemetry } from "@/lib/types";
+import { ApartmentSelector } from "@/components/bim/ApartmentSelector";
+import { ApartmentUnit, UnitTelemetry } from "@/lib/types";
 import { useState } from "react";
 
 interface SystemTrendsProps {
   telemetry: UnitTelemetry | null;
+  units: ApartmentUnit[];
+  selectedUnitId: string;
+  onUnitChange: (value: string) => void;
 }
 
 interface LineChartProps {
@@ -95,7 +99,7 @@ const viewConfig: Record<TrendView, { label: string }> = {
   environment: { label: "Environment" },
 };
 
-export function SystemTrends({ telemetry }: SystemTrendsProps) {
+export function SystemTrends({ telemetry, units, selectedUnitId, onUnitChange }: SystemTrendsProps) {
   /*
     Two view sets: "Core Systems" (electrical, water, gas) and "Environment"
     (temperature + two derived metrics). Toggling replaces the 3 charts without
@@ -113,27 +117,36 @@ export function SystemTrends({ telemetry }: SystemTrendsProps) {
 
   return (
     <section>
-      <div className="mb-4 flex items-center justify-between">
-        <h3 className="eyebrow text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
-          Unit Telemetry
-        </h3>
+      <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <h3 className="eyebrow text-[11px] font-bold uppercase tracking-[0.1em] text-slate-500">
+            Unit Telemetry
+          </h3>
+          <p className="mt-2 text-sm text-slate-600">
+            Select a unit here to inspect live telemetry and derived environment trends.
+          </p>
+        </div>
 
-        {/* View toggle — segmented control style, matches tab switcher */}
-        <div className="inline-flex rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.07]">
-          {(Object.entries(viewConfig) as [TrendView, { label: string }][]).map(([key, cfg]) => (
-            <button
-              key={key}
-              type="button"
-              onClick={() => setView(key)}
-              className={`rounded-md px-3 py-1.5 text-[11px] font-semibold transition ${
-                view === key
-                  ? "bg-white/[0.08] text-white shadow-sm"
-                  : "text-slate-500 hover:text-slate-300"
-              }`}
-            >
-              {cfg.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-end gap-3">
+          <ApartmentSelector units={units} selectedUnitId={selectedUnitId} onChange={onUnitChange} />
+
+          {/* View toggle — grouped beside the unit filter since both affect the charts below */}
+          <div className="inline-flex rounded-lg bg-white/[0.04] p-0.5 ring-1 ring-white/[0.07]">
+            {(Object.entries(viewConfig) as [TrendView, { label: string }][]).map(([key, cfg]) => (
+              <button
+                key={key}
+                type="button"
+                onClick={() => setView(key)}
+                className={`rounded-md px-3 py-1.5 text-[11px] font-semibold transition ${
+                  view === key
+                    ? "bg-white/[0.08] text-white shadow-sm"
+                    : "text-slate-500 hover:text-slate-300"
+                }`}
+              >
+                {cfg.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

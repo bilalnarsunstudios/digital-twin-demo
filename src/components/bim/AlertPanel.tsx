@@ -1,5 +1,6 @@
 "use client";
 
+import { BlueprintPreview } from "@/components/bim/BlueprintPreview";
 import { BimAlert, Severity } from "@/lib/types";
 import { useMemo, useState } from "react";
 
@@ -143,15 +144,46 @@ export function AlertPanel({ alerts }: AlertPanelProps) {
                 </button>
 
                 {isOpen && (
-                  <div className="border-t border-white/[0.06] px-4 pb-4 pt-3 pl-[34px]">
-                    <p className="rounded-lg bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-slate-400 ring-1 ring-white/[0.04]">
-                      {alert.description}
-                    </p>
-                    <div className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1.5 text-[11px] text-slate-500">
-                      <span><span className="text-slate-600">Property: </span>{alert.propertyId}</span>
-                      <span><span className="text-slate-600">Zone: </span>{alert.zoneId}</span>
-                      <span><span className="text-slate-600">System: </span>{alert.system}</span>
-                      <span><span className="text-slate-600">Acknowledged: </span>{alert.acknowledged ? "Yes" : "No"}</span>
+                  <div className="border-t border-white/[0.06] px-4 pb-5 pt-4">
+                    {/*
+                      Two-column layout on medium+ screens:
+                      left = blueprint visual (dominant), right = text details.
+                      On small screens stacks vertically with blueprint on top.
+                    */}
+                    <div className="grid gap-5 md:grid-cols-[1.6fr_1fr]">
+                      {/* Blueprint visual */}
+                      <BlueprintPreview alert={alert} />
+
+                      {/* Text details */}
+                      <div className="flex flex-col gap-4">
+                        <p className="rounded-lg bg-white/[0.04] px-4 py-3 text-sm leading-relaxed text-slate-400 ring-1 ring-white/[0.04]">
+                          {alert.description}
+                        </p>
+                        <div className="space-y-2 text-[11px] text-slate-500">
+                          <div className="flex justify-between">
+                            <span className="text-slate-600">Property</span>
+                            <span className="text-slate-400">{alert.propertyId}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-600">Zone</span>
+                            <span className="text-slate-400">{alert.zoneId}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-600">System</span>
+                            <span className="text-slate-400 capitalize">{alert.system}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-600">Unit</span>
+                            <span className="text-slate-400">{alert.unitId}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-slate-600">Acknowledged</span>
+                            <span className={alert.acknowledged ? "text-emerald-400/70" : "text-slate-500"}>
+                              {alert.acknowledged ? "Yes" : "No"}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 )}
